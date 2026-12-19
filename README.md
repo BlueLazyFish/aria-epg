@@ -1,25 +1,27 @@
-# Aria UK + US with a TV guide
+# UK + US IPTV with a TV guide
 
-Takes the [Aria](https://github.com/aria-tv/aria) playlists, fills in guide IDs
-for the UK and US channels from [epgshare01](https://epgshare01.online/epgshare01/)
-and publishes the result to GitHub Pages once a day.
+Combines the [iptv-org](https://github.com/iptv-org/iptv) UK and US playlists
+into one, fills in guide IDs and publishes the result to GitHub Pages daily.
+
+Guide data comes from [epgshare01](https://epgshare01.online/epgshare01/)
+(UK, US and US local stations) and [i.mjh.nz](https://i.mjh.nz/) (Pluto TV,
+Samsung TV Plus and Plex).
 
 | File | Contents |
 |---|---|
-| `aria-ukus.m3u` | Stable UK and US channels only |
-| `aria-plus.m3u` | All of `aria+.m3u`, with UK and US guide IDs |
+| `uk-us.m3u` | All UK and US channels, grouped as "UK \| Sports", "US \| News" and so on |
+| `aria-plus.m3u` | Same file, kept so older links keep working |
 | `guide.xml.gz` | Guide for the matched channels |
 | `report.tsv` | How each channel was matched |
 
 ## Setup
 
-1. Publish this folder as a GitHub repository.
-2. In the repository: Settings → Pages → Source → **GitHub Actions**.
-3. Actions → *Build playlist and guide* → **Run workflow**.
-4. In TiviMate add `https://USER.github.io/REPO/aria-plus.m3u`.
+1. Settings → Pages → Source → **GitHub Actions**.
+2. Actions → *Build playlist and guide* → **Run workflow**.
+3. In TiviMate add `https://USER.github.io/REPO/uk-us.m3u`.
 
 ## Fixing a match
 
-Add `"UK1|Channel name": "Guide.ID.uk"` to `overrides.json` (`US2|` for US
-channels). Use `null` to give a channel no guide.
-IDs from the US local stations guide (`...-DT.us_locals1`) also work there.
+Add `"UK|Channel name": "Guide.ID.uk"` to `overrides.json` (`US|` for US
+channels), using the name without notes like "(720p)". Use `null` to give a
+channel no guide. Guide IDs are listed in `report.tsv` and the source guides.
